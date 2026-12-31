@@ -277,8 +277,9 @@
     markRail();
     el.hangers.addEventListener('scroll', markRail, { passive: true });
     if (animate && !reduced) {
-      gsap.fromTo(el.hangers.children, { y: 26, opacity: 0, rotate: -4 },
-        { y: 0, opacity: 1, rotate: 0, duration: 0.75, stagger: 0.035, ease: 'power3.out', clearProps: 'transform' });
+      /* pieces never move on the rail: they just fade in with the wardrobe */
+      gsap.fromTo(el.hangers.children, { opacity: 0 },
+        { opacity: 1, duration: 0.5, stagger: 0.03, ease: 'none' });
     }
     const on = el.hangers.querySelector('.hanger.is-on');
     if (on) {
@@ -320,16 +321,8 @@
   }
 
   function floatHangers() {
-    if (reduced) return;
-    el.hangers.querySelectorAll('.h-float').forEach((f, i) => {
-      const t = gsap.to(f, {
-        y: -2 - Math.random() * 2,
-        duration: 3.2 + Math.random() * 1.8,
-        delay: i * 0.05,
-        repeat: -1, yoyo: true, ease: 'sine.inOut'
-      });
-      hangerTweens.push(t);
-    });
+    /* rail pieces are still until the pointer is on them — no idle motion */
+    return;
   }
 
   function setTab(t) {
@@ -374,7 +367,7 @@
     if (open) {
       const tl = gsap.timeline({ delay: 0.5 });
       tl.fromTo(el.wrTabs.children, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.04, ease: 'power2.out' })
-        .fromTo(railKids.length ? railKids : [], { x: -52, y: 16, opacity: 0, rotate: -4 }, { x: 0, y: 0, opacity: 1, rotate: 0, duration: 0.9, stagger: 0.055, ease: 'power3.out', clearProps: 'transform' }, 0.1)
+        .fromTo(railKids.length ? railKids : [], { y: -130, opacity: 0, rotate: -7, scale: 0.94 }, { y: 0, opacity: 1, rotate: 0, scale: 1, duration: 1.05, stagger: 0.075, ease: 'back.out(1.6)', clearProps: 'transform' }, 0.05)
         .fromTo(el.wrSizer, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: scaleOf(sizeOf[currentId]), duration: 0.9, ease: 'expo.out' }, 0.28)
         .fromTo('.wr-info > *', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.05, ease: 'power2.out' }, 0.36);
     } else {
@@ -411,12 +404,12 @@
       a.style.setProperty('--card-line', c.theme.line);
       a.innerHTML =
         '<div class="card-media">' +
-          '<span class="card-code">' + c.code + '</span>' +
           '<img class="' + (c.mode === 'photo' ? 'is-photo' : '') + '" src="' + imgSrc(c) + '" alt="' + c.name + '" loading="lazy">' +
           '<span class="card-add" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>' +
         '</div>' +
         '<div class="card-foot"><span class="card-name">' + c.name + '</span>' +
-        '<span class="card-price">' + egp(c.price) + '</span></div>';
+        '<span class="tag"><span class="tag-code">' + c.code + '</span>' +
+        '<span class="tag-price">' + egp(c.price) + '</span></span></div>';
       a.addEventListener('click', e => { e.preventDefault(); openPdp(c.id); });
       if (!reduced) {
         a.addEventListener('pointermove', e => {

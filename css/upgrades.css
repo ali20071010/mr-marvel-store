@@ -1,0 +1,173 @@
+/* ============================================================
+   MR MARVEL — ten design upgrades (loaded after style.css)
+   ============================================================ */
+
+/* ---------- 1. rail: flat hover, the piece steps forward ---------- */
+.hanger{position:relative}
+.hanger img{will-change:transform}
+.hanger .rail-shadow{
+  position:absolute;left:50%;bottom:-5px;width:70%;height:11px;margin-left:-35%;
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(38,28,12,.42),rgba(38,28,12,0) 72%);
+  filter:blur(2.5px);opacity:.5;
+  transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .45s cubic-bezier(.2,.7,.2,1);
+  transform-origin:center;
+}
+.hanger:hover .rail-shadow,.hanger.is-hover .rail-shadow{
+  opacity:.95;transform:translateX(-5px) scaleX(1.18) scaleY(1.25);
+}
+.hanger.is-on .rail-shadow{opacity:.7}
+
+/* ---------- 2. wardrobe: doors open flat, depth only in the shadow ---------- */
+.wr-cabinet{perspective:none;overflow:hidden}
+.wr-door{transform-style:flat;will-change:transform}
+.wr-door.left{transform-origin:left center}
+.wr-door.right{transform-origin:right center}
+.wr-cabinet .wr-interior{transform:none}
+.wr-cabinet.is-open .wr-door.left{transform:translateX(-101%)}
+.wr-cabinet.is-open .wr-door.right{transform:translateX(101%)}
+.wr-cabinet.is-open .wr-door{box-shadow:inset 0 0 0 1px rgba(27,26,22,.1),0 26px 50px rgba(122,104,72,.26)}
+.wr-edge{display:none!important}
+
+/* ---------- 3. swatch recolours the garment ---------- */
+.stage-sizer,.wr-sizer,.pdp-sizer{position:relative}
+.tint{
+  position:absolute;inset:0;pointer-events:none;opacity:0;background:var(--tint,#888);
+  mix-blend-mode:color;transition:opacity .5s cubic-bezier(.4,0,.2,1),background-color .5s;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-size:contain;mask-size:contain;
+  -webkit-mask-position:center;mask-position:center;
+}
+.tint.is-flat{mix-blend-mode:multiply;opacity:0}
+.tint.is-on{opacity:.86}
+.tint.is-flat.is-on{opacity:.42}
+
+/* ---------- 4. fabric macro lens on the product page ---------- */
+.macro{
+  position:fixed;width:190px;height:190px;border-radius:50%;pointer-events:none;
+  transform:translate(-50%,-50%) scale(.86);opacity:0;
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 0 0 1px rgba(20,18,14,.35),0 18px 40px -18px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.12);
+  background-color:#EFEDE8;background-repeat:no-repeat;z-index:120;
+  transition:opacity .3s ease,transform .3s cubic-bezier(.2,.8,.2,1);
+}
+.macro.is-on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.macro.is-on::after{content:'FABRIC · 3.6×';position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);
+  font:500 9.5px/1 'Inter Tight',sans-serif;letter-spacing:.22em;color:#2A2620;white-space:nowrap;
+  background:rgba(246,241,228,.92);padding:5px 8px;border-radius:2px}
+.pdp-media{position:relative;overflow:hidden}
+
+/* ---------- 5. lookbook: full-bleed horizontal scroll ---------- */
+.editorial{
+  display:flex;height:100svh;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;
+}
+.editorial::-webkit-scrollbar{height:0}
+.ed{display:block;flex:0 0 100vw;width:100vw;height:100svh;min-height:0;scroll-snap-align:start;overflow:hidden}
+.ed-img{height:100svh;object-fit:cover;padding:0;filter:saturate(.94)}
+.ed-pair{height:100svh;padding:0;gap:2px}
+.ed-pair img{object-fit:cover}
+.ed-in{position:absolute;right:clamp(20px,5vw,90px);bottom:clamp(40px,9vh,110px);left:auto;top:auto;max-width:min(560px,82vw);text-align:right;align-self:auto;background:linear-gradient(180deg,rgba(10,9,8,0),rgba(10,9,8,.55) 42%);padding:28px 0 6px}
+.ed-num{
+  position:absolute;z-index:4;left:clamp(16px,3vw,54px);top:clamp(14px,4vh,44px);
+  font-family:'Fraunces',serif;font-size:clamp(70px,13vw,190px);line-height:.78;
+  color:#fff;mix-blend-mode:difference;opacity:.92;pointer-events:none;letter-spacing:-.03em;
+}
+.ed::after{
+  content:'';position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:linear-gradient(90deg,rgba(8,7,6,0) 38%,rgba(8,7,6,.30) 62%,rgba(8,7,6,.78) 100%),
+             linear-gradient(0deg,rgba(8,7,6,.45) 0%,rgba(8,7,6,0) 34%);
+}
+.ed-in{z-index:5}
+.ed-prog{
+  position:absolute;left:0;right:0;bottom:0;height:2px;z-index:5;background:rgba(245,241,232,.16);
+}
+.ed-prog i{display:block;height:100%;width:0;background:rgba(245,241,232,.8);transition:width .25s linear}
+
+/* ---------- 6. cursor: circle grows and reads VIEW ---------- */
+.cursor-ring{mix-blend-mode:normal!important;border-color:rgba(255,255,255,.96)!important;
+  box-shadow:0 0 0 1px rgba(20,18,14,.34),0 6px 22px rgba(20,18,14,.16)}
+.cursor{mix-blend-mode:normal!important;background:#fff;box-shadow:0 0 0 1px rgba(20,18,14,.35)}
+.cursor-ring[data-label]::after{
+  content:attr(data-label);position:absolute;inset:0;display:grid;place-items:center;
+  font-family:'Inter Tight',sans-serif;font-size:8.5px;letter-spacing:.16em;color:#fff;
+  text-shadow:0 1px 3px rgba(20,18,14,.5);
+}
+body.cur-view .cursor-ring{width:84px;height:84px;border-color:#fff!important}
+
+/* ---------- 7. section change: fitting-room curtain wipe ---------- */
+#curtain{position:fixed;inset:0;z-index:140;pointer-events:none;display:flex}
+#curtain i{
+  position:relative;flex:1;transform:scaleX(0);will-change:transform;
+  background:
+    repeating-linear-gradient(90deg,
+      rgba(255,255,255,.55) 0 7px,
+      rgba(255,255,255,0) 7px 26px,
+      rgba(60,48,25,.13) 26px 40px,
+      rgba(255,255,255,.22) 40px 48px),
+    linear-gradient(180deg,#F6F1E4,#E7DFCD 55%,#D7CDB6);
+  box-shadow:0 0 70px rgba(20,15,5,.28);
+}
+#curtain i::before{
+  content:'';position:absolute;left:0;right:0;top:0;height:11px;
+  background:linear-gradient(180deg,#D9C69A,#B39F6E 45%,#8B7845);
+  box-shadow:0 4px 14px rgba(30,22,8,.35);
+}
+#curtain i:first-child{transform-origin:left center}
+#curtain i:last-child{transform-origin:right center}
+
+/* ---------- 8. the 77 counter ---------- */
+.count-band{
+  border-top:1px solid var(--line);padding:clamp(46px,9vh,110px) var(--pad);
+  display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;
+}
+.count-lbl{display:flex;align-items:center;gap:10px;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+.count-line{display:flex;align-items:baseline;gap:clamp(16px,2.6vw,34px);font-family:'Fraunces',serif;font-size:clamp(44px,8vw,120px);line-height:.9;letter-spacing:-.04em}
+.count-line b{font-weight:400;font-variant-numeric:tabular-nums}
+.count-line span{font-size:clamp(11px,1.2vw,15px);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-family:'Inter Tight',sans-serif}
+
+/* ---------- 9. stitched fabric tag on every card ---------- */
+.card-foot{align-items:center;gap:12px}
+.tag{
+  position:relative;display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;
+  padding:6px 9px 5px;transform:rotate(-2.4deg);
+  background:#F6F1E4;color:#221E18;
+  border:1px dashed rgba(34,30,24,.42);border-radius:2px;
+  font-family:'Inter Tight',sans-serif;font-size:9px;letter-spacing:.12em;text-transform:uppercase;
+  box-shadow:0 2px 6px -3px rgba(0,0,0,.35),inset 0 0 0 3px rgba(255,255,255,.55);
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;
+}
+.tag::before{
+  content:"";position:absolute;inset:3px;border:1px dashed rgba(34,30,24,.22);border-radius:1px;pointer-events:none;
+}
+.tag-code{opacity:.62}
+.tag-price{font-family:'Fraunces',serif;font-size:11px;letter-spacing:.02em;text-transform:none}
+.card:hover .tag{transform:rotate(0deg) translateY(-1px);box-shadow:0 6px 14px -8px rgba(0,0,0,.45),inset 0 0 0 3px rgba(255,255,255,.7)}
+
+/* ---------- 10. season theme ---------- */
+body.is-summer{
+  --bg:#F3EADA;--ink:#2B2118;--muted:#7C6A54;--line:rgba(43,33,24,.18);--plate:rgba(255,255,255,.46);
+}
+body.is-summer::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:120;
+  background:linear-gradient(180deg,rgba(255,206,138,.16),rgba(255,150,96,.10));
+  mix-blend-mode:multiply;
+}
+body.is-summer .hero-bg b{-webkit-text-stroke-color:rgba(43,33,24,.16)}
+body.is-summer .wr-interior{background:linear-gradient(180deg,#FCF5E7,#F0E5D0)}
+body.is-summer .wr-door{background:linear-gradient(160deg,#FFF9EC,#F1E7D2 46%,#FBF4E4 72%,#E7DBC2)}
+body.is-summer .tag{background:#FFF6E4}
+.season-toggle{
+  display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 13px;border-radius:999px;
+  border:1px solid var(--line);color:var(--ink);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  background:var(--plate);transition:background-color .4s,color .4s,border-color .4s;
+}
+.season-toggle:hover{border-color:var(--ink)}
+.season-toggle i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.5}
+body.is-summer .season-toggle{background:var(--ink);color:var(--bg)}
+
+@media (max-width:860px){
+  .ed{flex-basis:100vw}
+  .macro{display:none}
+  .count-band{padding:34px var(--pad)}
+}
