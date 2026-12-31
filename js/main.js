@@ -367,7 +367,7 @@
     if (open) {
       const tl = gsap.timeline({ delay: 0.5 });
       tl.fromTo(el.wrTabs.children, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.04, ease: 'power2.out' })
-        .fromTo(railKids.length ? railKids : [], { y: -130, opacity: 0, rotate: -7, scale: 0.94 }, { y: 0, opacity: 1, rotate: 0, scale: 1, duration: 1.05, stagger: 0.075, ease: 'back.out(1.6)', clearProps: 'transform' }, 0.05)
+        .fromTo(railKids.length ? railKids : [], { opacity: 0 }, { opacity: 1, duration: 0.5, stagger: 0.03, ease: 'none', clearProps: 'opacity' }, 0.05)
         .fromTo(el.wrSizer, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: scaleOf(sizeOf[currentId]), duration: 0.9, ease: 'expo.out' }, 0.28)
         .fromTo('.wr-info > *', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.05, ease: 'power2.out' }, 0.36);
     } else {
