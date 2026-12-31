@@ -45,6 +45,10 @@
     stagePar: $('#stagePar'), heroBg: $('#heroBg'), hero: $('#hero'), title: $('.title')
   };
 
+  // A stale cache can pair this script with an older index.html. Never let a
+  // missing node throw and blank the page: give every missing node a detached stub.
+  Object.keys(el).forEach(function (k) { if (!el[k]) el[k] = document.createElement('div'); });
+
   const egp = n => 'EGP ' + n.toLocaleString('en-US');
   const imgSrc = p => 'assets/' + (p.mode === 'photo' ? 'orig/' : 'p/') + p.id + '.webp';
   const markMode = (img, p) => { if (img) img.classList.toggle('is-photo', p.mode === 'photo'); };
