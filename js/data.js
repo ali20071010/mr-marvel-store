@@ -1,84 +1,97 @@
-/* MR MARVEL — product data. Photos: real product shots, background removed. */
-window.PRODUCTS = [
-  {
-    id: '08', name: 'Emerald Heavy Tee', code: 'C1025', cat: 'T-Shirts',
-    price: 890, was: 1250, sizes: ['S', 'M', 'L', 'XL', '2XL'], defaultSize: 'L',
-    blurb: 'Heavyweight 240gsm cotton, boxy shoulder, ribbed collar that keeps its shape.',
-    theme: { bg: '#E6EBE0', ink: '#12281C', muted: '#5C6B5F', line: 'rgba(18,40,28,.14)', plate: 'rgba(255,255,255,.34)', swatch: '#1F5A43' }
-  },
-  {
-    id: '29', name: 'Trendy Black Tee', code: 'V4360', cat: 'T-Shirts',
-    price: 790, was: 990, sizes: ['S', 'M', 'L', 'XL', '2XL'], defaultSize: 'M',
-    blurb: 'Washed black, soft-hand print, cut long so it sits right over denim.',
-    theme: { bg: '#1B1B1B', ink: '#F3EFE6', muted: '#9C978C', line: 'rgba(243,239,230,.17)', plate: 'rgba(255,255,255,.06)', swatch: '#0D0D0D' }
-  },
-  {
-    id: '10', name: 'Bone Tie-Dye Tee', code: 'C1135', cat: 'T-Shirts',
-    price: 850, was: 1100, sizes: ['S', 'M', 'L', 'XL'], defaultSize: 'M',
-    blurb: 'Hand-dyed in small batches, so no two pieces land the same.',
-    theme: { bg: '#EFE9DB', ink: '#241F17', muted: '#6E6555', line: 'rgba(36,31,23,.14)', plate: 'rgba(255,255,255,.4)', swatch: '#E4DCC8' }
-  },
-  {
-    id: '11', name: 'Cocoa Heavy Tee', code: 'C1079', cat: 'T-Shirts',
-    price: 890, was: 1200, sizes: ['M', 'L', 'XL', '2XL'], defaultSize: 'L',
-    blurb: 'Garment-dyed cocoa, garment-washed for a broken-in feel from day one.',
-    theme: { bg: '#E4D1BC', ink: '#3A2517', muted: '#7C5D46', line: 'rgba(58,37,23,.17)', plate: 'rgba(255,255,255,.3)', swatch: '#6B4326' }
-  },
-  {
-    id: '05', name: 'SO Grey Sweatshirt', code: 'S1024', cat: 'Sweatshirts',
-    price: 1290, was: 1650, sizes: ['S', 'M', 'L', 'XL'], defaultSize: 'L',
-    blurb: 'Brushed loopback fleece, dropped sleeve, a weight that holds its line.',
-    theme: { bg: '#DCDEE0', ink: '#16181A', muted: '#5E6469', line: 'rgba(22,24,26,.15)', plate: 'rgba(255,255,255,.42)', swatch: '#9EA4A8' }
-  },
-  {
-    id: '30', name: 'Indigo Denim Shorts', code: 'T0311', cat: 'Bottoms',
-    price: 990, was: 1350, sizes: ['30', '32', '34', '36'], defaultSize: '32',
-    blurb: 'Rigid indigo, raw hem, cut just above the knee.',
-    theme: { bg: '#DDE2EC', ink: '#17203A', muted: '#5A6480', line: 'rgba(23,32,58,.15)', plate: 'rgba(255,255,255,.4)', swatch: '#2C3E63' }
-  },
-  {
-    id: '04', name: 'Sato Rown Hoodie', code: 'H1102', cat: 'Hoodies',
-    price: 1490, was: 1890, sizes: ['S', 'M', 'L', 'XL'], defaultSize: 'L',
-    blurb: 'Heavy fleece, double-layer hood, the eagle printed large across the back.',
-    theme: { bg: '#E8DEDC', ink: '#2A1215', muted: '#7A5A55', line: 'rgba(42,18,21,.14)', plate: 'rgba(255,255,255,.34)', swatch: '#1A0B0D' }
-  },
-  {
-    id: '20', name: 'Forest Rown Hoodie', code: 'H2207', cat: 'Hoodies',
-    price: 1390, was: 1750, sizes: ['S', 'M', 'L', 'XL'], defaultSize: 'M',
-    blurb: 'Forest green with a matte puff print, soft enough to live in.',
-    theme: { bg: '#E2E8DF', ink: '#12281C', muted: '#566B5C', line: 'rgba(18,40,28,.13)', plate: 'rgba(255,255,255,.34)', swatch: '#1E4A33' }
-  },
-  {
-    id: '21', name: 'Bone Rown Hoodie', code: 'H2208', cat: 'Hoodies',
-    price: 1390, was: 1750, sizes: ['S', 'M', 'L', 'XL'], defaultSize: 'L',
-    blurb: 'Bone fleece, red eagle, the loudest quiet piece in the drop.',
-    theme: { bg: '#EDE8DE', ink: '#26221B', muted: '#6E6656', line: 'rgba(38,34,27,.13)', plate: 'rgba(255,255,255,.42)', swatch: '#E9E3D6' }
-  },
-  {
-    id: '27', name: 'Oat Crewneck', code: 'S1025', cat: 'Sweatshirts',
-    price: 1190, was: 1490, sizes: ['S', 'M', 'L', 'XL'], defaultSize: 'M',
-    blurb: 'Oat melange, raglan shoulder, a crew that reads clean under a jacket.',
-    theme: { bg: '#EDE7DC', ink: '#28231C', muted: '#6F6657', line: 'rgba(40,35,28,.13)', plate: 'rgba(255,255,255,.4)', swatch: '#DED6C6' }
-  },
-  {
-    id: '07', name: 'Black Track Pant', code: 'P5971', cat: 'Bottoms',
-    price: 950, was: 1250, sizes: ['30', '32', '34', '36'], defaultSize: '32',
-    blurb: 'Tapered track pant, elastic cuff, side tape that catches the light.',
-    theme: { bg: '#E6E6E4', ink: '#171717', muted: '#5F5F5F', line: 'rgba(23,23,23,.13)', plate: 'rgba(255,255,255,.42)', swatch: '#101010' }
-  },
-  {
-    id: '14', name: 'Studio Green Tee', code: 'C1032', cat: 'T-Shirts',
-    price: 850, was: 1090, sizes: ['S', 'M', 'L', 'XL'], defaultSize: 'L',
-    blurb: 'Screen-printed front, green on green, washed for softness.',
-    theme: { bg: '#E4E9E0', ink: '#12281C', muted: '#576B5D', line: 'rgba(18,40,28,.13)', plate: 'rgba(255,255,255,.34)', swatch: '#2F5C43' }
-  }
-];
+/* MR MARVEL — product data. Photos: the real shop shots, background removed.
+   Codes marked with * are printed on the garment photos; the rest are placeholders. */
+(function () {
+  'use strict';
 
-window.LOOKBOOK = [
-  { img: '01', caption: 'Stripe knit, worn loose' },
-  { img: '06', caption: 'Collar sweat, cocoa' },
-  { img: '19', caption: 'The set, on the rack' },
-  { img: '23', caption: 'Quilted, for the cold mornings' },
-  { img: '25', caption: 'Grey on grey' },
-  { img: '26', caption: 'Rail study' }
-];
+  const RAW = [
+    // id, name, cat, price, was, swatch, bg, ink, sizes
+    ['08', 'Emerald Heavy Tee',   'T-Shirts',   890, 1250, '#1F5A43', '#E6EBE0', '#12281C'],
+    ['29', 'Trendy Black Tee',    'T-Shirts',   790,  990, '#0D0D0D', '#1B1B1B', '#F3EFE6'],
+    ['10', 'Bone Tie-Dye Tee',    'T-Shirts',   850, 1100, '#E4DCC8', '#EFE9DB', '#241F17'],
+    ['11', 'Cocoa Can Tee',       'T-Shirts',   890, 1200, '#6B4326', '#E4D1BC', '#3A2517'],
+    ['12', 'Ink Graphic Tee',     'T-Shirts',   820, 1050, '#1B1B1D', '#E2E2E4', '#151517'],
+    ['13', 'Jet Pocket Tee',      'T-Shirts',   750,  950, '#101012', '#E8E8E6', '#131315'],
+    ['14', 'Studio Green Tee',    'T-Shirts',   850, 1090, '#2F5C43', '#E4E9E0', '#12281C'],
+    ['15', 'Olive Logo Tee',      'T-Shirts',   830, 1050, '#4A5A44', '#E7EADF', '#1B2618'],
+    ['16', 'Sand Emblem Tee',     'T-Shirts',   840, 1080, '#9C7A5E', '#EDE4D8', '#2E2018'],
+    ['17', 'Forest Crest Tee',    'T-Shirts',   860, 1100, '#26332B', '#E5E9E3', '#131E17'],
+    ['09', 'Washed Black Tee',    'T-Shirts',   790,  990, '#232323', '#E3E3E0', '#141414'],
+
+    ['05', 'SO Grey Sweatshirt',  'Sweatshirts', 1290, 1650, '#9EA4A8', '#DCDEE0', '#16181A'],
+    ['27', 'Oat Crewneck',        'Sweatshirts', 1190, 1490, '#DED6C6', '#EDE7DC', '#28231C'],
+    ['06', 'Cocoa Collar Sweat',  'Sweatshirts', 1350, 1700, '#5C3B2A', '#E7DAD1', '#2B1A12'],
+    ['25', 'Grey Stripe Polo',    'Sweatshirts', 1320, 1690, '#B7B3AC', '#EAE7E1', '#26231E'],
+    ['01', 'Striped Knit Polo',   'Sweatshirts', 1290, 1650, '#2E4A55', '#E3E8EA', '#14232A'],
+    ['19', 'Grey Polo Set',       'Sweatshirts', 1490, 1890, '#8D9095', '#E2E3E1', '#17191A'],
+    ['28', 'Collar Trio',         'Sweatshirts', 1590, 1990, '#3A4A63', '#E4E6EA', '#1A2130'],
+
+    ['04', 'Sato Rown Hoodie',    'Hoodies', 1490, 1890, '#1A0B0D', '#E8DEDC', '#2A1215'],
+    ['20', 'Forest Rown Hoodie',  'Hoodies', 1390, 1750, '#1E4A33', '#E2E8DF', '#12281C'],
+    ['21', 'Bone Rown Hoodie',    'Hoodies', 1390, 1750, '#E9E3D6', '#EDE8DE', '#26221B'],
+    ['22', 'Rown Green Hoodie',   'Hoodies', 1420, 1790, '#24503C', '#E3E9E2', '#13251C'],
+
+    ['18', 'Plaid Hooded Jacket', 'Jackets', 1890, 2390, '#4A4A4C', '#E5E4E2', '#1B1B1C'],
+    ['23', 'Quilted Bomber',      'Jackets', 2190, 2690, '#8A6A44', '#EDE3D4', '#33230F'],
+
+    ['07', 'Black Track Pant',    'Pants',  950, 1250, '#101010', '#E6E6E4', '#171717'],
+    ['26', 'Grey Denim',          'Pants', 1090, 1390, '#7C7F84', '#E4E5E7', '#1D1F22'],
+    ['02', 'Cocoa Tracksuit',     'Pants', 1690, 2100, '#4B3B2E', '#E7DFD6', '#2A2118'],
+
+    ['30', 'Indigo Denim Shorts', 'Shorts', 990, 1350, '#2C3E63', '#DDE2EC', '#17203A']
+  ];
+
+  const TOPS = ['S', 'M', 'L', 'XL', '2XL'];
+  const WAIST = ['30', '32', '34', '36'];
+  const CATS = ['T-Shirts', 'Pants', 'Hoodies', 'Jackets', 'Sweatshirts', 'Shorts'];
+
+  function rgb(hex) {
+    const h = hex.replace('#', '');
+    const n = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
+    return [parseInt(n.slice(0, 2), 16), parseInt(n.slice(2, 4), 16), parseInt(n.slice(4, 6), 16)];
+  }
+  function rgba(hex, a) { const c = rgb(hex); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+  function mix(a, b, t) {
+    const x = rgb(a), y = rgb(b);
+    const f = i => Math.round(x[i] + (y[i] - x[i]) * t);
+    return '#' + [f(0), f(1), f(2)].map(v => v.toString(16).padStart(2, '0')).join('');
+  }
+
+  const BLURBS = {
+    'T-Shirts': 'Heavyweight 240gsm cotton, boxy shoulder, ribbed collar that keeps its shape.',
+    'Sweatshirts': 'Brushed loopback fleece, dropped sleeve, a weight that holds its line.',
+    'Hoodies': 'Heavy fleece, double-layer hood, cut roomy through the body.',
+    'Jackets': 'Built for the cold mornings — lined, snapped, finished with a metal badge.',
+    'Pants': 'Cut to sit right over a sneaker, with a waistband that stays where you put it.',
+    'Shorts': 'Rigid denim, raw hem, cut just above the knee.'
+  };
+
+  window.PRODUCT_CATS = CATS;
+  window.HERO_IDS = ['08', '04', '29', '23', '10', '05'];
+
+  window.PRODUCTS = RAW.map(function (r) {
+    const id = r[0], name = r[1], cat = r[2], price = r[3], was = r[4], sw = r[5], bg = r[6], ink = r[7];
+    const bottom = (cat === 'Pants' || cat === 'Shorts');
+    return {
+      id: id, name: name, cat: cat, code: 'MM-' + id + '0' + (cat === 'T-Shirts' ? '2' : cat === 'Hoodies' ? '4' : cat === 'Jackets' ? '5' : cat === 'Pants' ? '7' : cat === 'Shorts' ? '9' : '1'),
+      price: price, was: was,
+      sizes: bottom ? WAIST : TOPS,
+      defaultSize: bottom ? '32' : 'L',
+      blurb: BLURBS[cat],
+      theme: {
+        bg: bg, ink: ink, muted: mix(ink, bg, 0.42), line: rgba(ink, 0.15),
+        plate: 'rgba(255,255,255,.34)', swatch: sw
+      }
+    };
+  });
+
+  window.LOOKBOOK = [
+    { img: '01', caption: 'Stripe knit, worn loose' },
+    { img: '06', caption: 'Collar sweat, cocoa' },
+    { img: '19', caption: 'The set, on the rack' },
+    { img: '23', caption: 'Quilted, for the cold mornings' },
+    { img: '03', caption: 'Houndstooth, close up' },
+    { img: '24', caption: 'The badge, in hand' },
+    { img: '25', caption: 'Grey on grey' },
+    { img: '26', caption: 'Denim study' }
+  ];
+})();

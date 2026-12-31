@@ -70,7 +70,9 @@
     <div class="stage-glow" id="stageGlow" aria-hidden="true"></div>
     <div class="stage-shadow" id="stageShadow" aria-hidden="true"></div>
     <div class="stage-float" id="stageFloat">
-      <img class="stage-img" id="stageImg" alt="" draggable="false">
+      <div class="stage-sizer" id="stageSizer">
+        <img class="stage-img" id="stageImg" alt="" draggable="false">
+      </div>
     </div>
     <div class="counter"><span id="idxNow">01</span><span class="sep">/</span><span id="idxTotal">06</span></div>
 
@@ -100,14 +102,19 @@
       <div class="chips" id="sizeChips"></div>
     </div>
     <p class="ship"><span class="dot"></span><span>Ships in 24h from Aga</span></p>
+
+    <a class="nextcard" id="nextCard" href="#" aria-label="Next piece">
+      <img id="nextThumb" alt="" />
+      <span class="nc-txt">
+        <span class="nc-k">Next</span>
+        <span class="nc-n" id="nextName">—</span>
+      </span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13.4 6.4l5.6 5.6-5.6 5.6"/></svg>
+    </a>
   </aside>
 
   <p class="tagline">Dress Better.<br>Feel Better.</p>
 
-  <a class="nextcard" id="nextCard" href="#" aria-label="Next product">
-    <img id="nextThumb" alt="" />
-    <span>Next</span>
-  </a>
 </main>
 
 <section class="wardrobe" id="wardrobe">
@@ -124,13 +131,15 @@
 
   <div class="wr-cabinet" id="wrCabinet">
     <div class="wr-interior">
+      <div class="wr-glow" aria-hidden="true"></div>
+      <div class="wr-tabs" id="wrTabs" role="tablist" aria-label="Wardrobe sections"></div>
       <div class="wr-rail">
         <span class="rail-bar" aria-hidden="true"></span>
         <div class="hangers" id="hangers"></div>
       </div>
 
       <div class="wr-display">
-        <div class="wr-piece"><img id="wrImg" alt=""></div>
+        <div class="wr-piece"><div class="wr-sizer" id="wrSizer"><img id="wrImg" alt=""></div></div>
         <div class="wr-info">
           <p class="pcode" id="wrCode">CODE</p>
           <h3 id="wrName">—</h3>
@@ -139,14 +148,16 @@
           <div class="wr-swatches" id="wrSwatches"></div>
           <p class="wr-label">Size</p>
           <div class="wr-sizes" id="wrSizes"></div>
+          <p class="wr-fit" id="wrFit"></p>
           <button class="wr-add" id="wrAdd">Add to bag</button>
         </div>
       </div>
       <p class="wr-hint">Tap a hanger to see the piece</p>
+      <div class="wr-floor" aria-hidden="true"></div>
     </div>
 
-    <div class="wr-door left" id="wrDoorL" aria-hidden="true"><span class="wr-handle"></span></div>
-    <div class="wr-door right" id="wrDoorR" aria-hidden="true"><span class="wr-handle"></span></div>
+    <div class="wr-door left" id="wrDoorL" aria-hidden="true"><span class="wr-hinge top"></span><span class="wr-hinge bot"></span><span class="wr-handle"></span></div>
+    <div class="wr-door right" id="wrDoorR" aria-hidden="true"><span class="wr-hinge top"></span><span class="wr-hinge bot"></span><span class="wr-handle"></span></div>
   </div>
 </section>
 
