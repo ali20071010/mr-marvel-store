@@ -30,20 +30,24 @@
     prev: $('#prev'), next: $('#next'), nextThumb: $('#nextThumb'), nextCard: $('#nextCard'), nextName: $('#nextName'),
     grid: $('#grid'), filters: $('#filters'),
     cabinet: $('#wrCabinet'), wrToggle: $('#wrToggle'), wrToggleLabel: $('#wrToggleLabel'),
-    wrTabs: $('#wrTabs'), hangers: $('#hangers'),
+    wrTabs: $('#wrTabs'), hangers: $('#hangers'), railNote: $('#railNote'),
     wrImg: $('#wrImg'), wrSizer: $('#wrSizer'), wrCode: $('#wrCode'), wrName: $('#wrName'),
     wrWas: $('#wrWas'), wrPrice: $('#wrPrice'), wrSwatches: $('#wrSwatches'),
     wrSizes: $('#wrSizes'), wrAdd: $('#wrAdd'), wrFit: $('#wrFit'),
-    lbTrack: $('#lbTrack'),
     cart: $('#cart'), cartItems: $('#cartItems'), cartTotal: $('#cartTotal'),
     cartCount: $('#cartCount'), bagCount: $('#bagCount'), bagBtn: $('#bagBtn'), scrim: $('#scrim'),
     pdp: $('#pdp'), pdpImg: $('#pdpImg'), pdpCode: $('#pdpCode'), pdpName: $('#pdpName'),
     pdpWas: $('#pdpWas'), pdpPrice: $('#pdpPrice'), pdpBlurb: $('#pdpBlurb'),
     pdpSwatches: $('#pdpSwatches'), pdpSizes: $('#pdpSizes'), pdpAdd: $('#pdpAdd'),
-    toast: $('#toast')
+    toast: $('#toast'),
+    pdpSizer: $('#pdpSizer'), pdpFit: $('#pdpFit'),
+    loader: $('#loader'), cursor: $('#cursor'), ring: $('#cursorRing'),
+    stagePar: $('#stagePar'), heroBg: $('#heroBg'), hero: $('#hero'), title: $('.title')
   };
 
   const egp = n => 'EGP ' + n.toLocaleString('en-US');
+  const imgSrc = p => 'assets/' + (p.mode === 'photo' ? 'orig/' : 'p/') + p.id + '.webp';
+  const markMode = (img, p) => { if (img) img.classList.toggle('is-photo', p.mode === 'photo'); };
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------------- theme ---------------- */
@@ -108,11 +112,14 @@
     const s = k.toFixed(3);
     if (el.sizer) el.sizer.style.transform = 'scale(' + s + ')';
     if (el.wrSizer) el.wrSizer.style.transform = 'scale(' + s + ')';
+    if (el.pdpSizer) el.pdpSizer.style.transform = 'scale(' + s + ')';
     if (el.wrFit) el.wrFit.textContent = 'Size ' + sizeOf[id] + ' · shown at ' + Math.round(k * 100) + '%';
+    if (el.pdpFit) el.pdpFit.textContent = 'Size ' + sizeOf[id] + ' · shown at ' + Math.round(k * 100) + '%';
   }
 
   function paintHero() {
     const p = byId[currentId];
+    markMode(el.img, p);
     el.priceNow.textContent = egp(p.price);
     el.priceOld.textContent = egp(p.was);
     el.pname.textContent = p.name;
@@ -120,7 +127,7 @@
     el.idxNow.textContent = String(heroIndex() + 1).padStart(2, '0');
     renderSizes(el.sizeChips, p, 'size');
     const nxt = HERO[(heroIndex() + 1) % HERO.length];
-    el.nextThumb.src = 'assets/p/' + nxt.id + '.webp';
+    el.nextThumb.src = imgSrc(nxt);
     el.nextThumb.alt = nxt.name;
     if (el.nextName) el.nextName.textContent = nxt.name;
     el.nextCard.setAttribute('aria-label', 'Next piece: ' + nxt.name);
@@ -138,7 +145,7 @@
       const im = new Image();
       im.onload = () => { el.img.onload = placeShadow; el.img.src = im.src; el.img.alt = byId[id].name; placeShadow(); res(); };
       im.onerror = () => res();
-      im.src = 'assets/p/' + id + '.webp';
+      im.src = imgSrc(byId[id]);
     });
   }
 
@@ -180,7 +187,7 @@
     applySizeScale(id);
     if (el.pdp.classList.contains('is-on')) paintPdp();
 
-    const already = el.img.getAttribute('src') === 'assets/p/' + id + '.webp';
+    const already = el.img.getAttribute('src') === imgSrc(p);
     if (opts.fromHero || (prevId === id && already)) return;
     if (opts.animateHero === false) { await loadHeroImage(id); return; }
 
@@ -237,12 +244,26 @@
     hangerTweens.forEach(t => t.kill());
     hangerTweens = [];
     el.hangers.innerHTML = '';
-    const list = itemsForTab(activeTab);
+    const all = itemsForTab(activeTab);
+    const RAIL = ['T-Shirts', 'Hoodies', 'Jackets'];
+    const list = all.filter(p => p.mode !== 'photo' && RAIL.indexOf(p.cat) > -1);
+    if (el.railNote) {
+      const n = all.length - list.length;
+      el.railNote.textContent = list.length
+        ? list.length + ' on the rail' + (n ? ' · ' + n + (n === 1 ? ' photo card' : ' photo cards') + ' in the collection' : '')
+        : 'All ' + all.length + ' pieces are shown as photo cards in the collection';
+    }
+    const hintEl = document.querySelector('.wr-hint');
+    if (hintEl) hintEl.style.display = list.length ? '' : 'none';
+    const railBar = document.querySelector('.rail-bar');
+    if (railBar) railBar.style.display = list.length ? '' : 'none';
+    el.hangers.style.display = list.length ? '' : 'none';
     list.forEach(p => {
       const b = document.createElement('button');
       b.className = 'hanger' + (p.id === currentId ? ' is-on' : '');
       b.dataset.id = p.id;
       b.dataset.cat = p.cat;
+      b.dataset.mode = (p.mode === 'photo') ? 'photo' : 'cut';
       b.setAttribute('aria-label', p.name + ' — ' + p.cat);
       b.innerHTML = '<span class="h-float"><img src="assets/p/' + p.id + '.webp" alt=""></span>';
       b.addEventListener('click', () => { setCurrent(p.id, { dir: 1 }); centerHanger(b); });
@@ -256,10 +277,33 @@
         { y: 0, opacity: 1, rotate: 0, duration: 0.75, stagger: 0.035, ease: 'power3.out', clearProps: 'transform' });
     }
     const on = el.hangers.querySelector('.hanger.is-on');
-    if (on) centerHanger(on, true);
+    if (on) {
+      const box = el.hangers;
+      const offscreen = on.offsetLeft < box.scrollLeft || on.offsetLeft + on.offsetWidth > box.scrollLeft + box.clientWidth;
+      if (offscreen) centerHanger(on, true);
+    }
+  }
+
+  function fitRail() {
+    // make the visible window an exact multiple of the piece pitch so no piece
+    // is ever half-cut at the edge
+    const rail = el.hangers.parentElement;
+    const first = el.hangers.children[0];
+    if (!first) return;
+    const gap = parseFloat(getComputedStyle(el.hangers).columnGap) || 0;
+    const pitch = first.getBoundingClientRect().width + gap;
+    const pad = 16;
+    const avail = rail.clientWidth - pad;
+    if (!pitch || avail <= 0) return;
+    const count = el.hangers.children.length;
+    const contentW = count * pitch - gap;
+    if (contentW <= avail) { el.hangers.style.width = '100%'; return; }
+    const n = Math.max(1, Math.floor(avail / pitch));
+    el.hangers.style.width = Math.round(n * pitch - gap + pad) + 'px';
   }
 
   function markRail() {
+    fitRail();
     const rail = el.hangers.parentElement;
     rail.classList.toggle('is-scroll', el.hangers.scrollWidth - el.hangers.clientWidth > 8);
   }
@@ -274,13 +318,10 @@
   function floatHangers() {
     if (reduced) return;
     el.hangers.querySelectorAll('.h-float').forEach((f, i) => {
-      const isTee = f.parentElement.dataset.cat === 'T-Shirts';
-      const amp = isTee ? 7 : 4;
       const t = gsap.to(f, {
-        y: -amp - Math.random() * 3,
-        rotate: (Math.random() > 0.5 ? 1 : -1) * (1 + Math.random() * 1.4),
-        duration: 2.6 + Math.random() * 2.2,
-        delay: i * 0.06,
+        y: -2 - Math.random() * 2,
+        duration: 3.2 + Math.random() * 1.8,
+        delay: i * 0.05,
         repeat: -1, yoyo: true, ease: 'sine.inOut'
       });
       hangerTweens.push(t);
@@ -294,19 +335,22 @@
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
+    const list = itemsForTab(t);
+    if (list.length && !list.some(p => p.id === currentId)) setCurrent(list[0].id, { animateHero: false });
     buildHangers(true);
     paintWard();
   }
 
   function paintWard() {
     const p = byId[currentId];
-    el.wrImg.src = 'assets/p/' + p.id + '.webp';
+    el.wrImg.src = imgSrc(p);
+    markMode(el.wrImg, p);
     el.wrImg.alt = p.name;
     el.wrCode.textContent = 'CODE ' + p.code;
     el.wrName.textContent = p.name;
     el.wrWas.textContent = egp(p.was);
     el.wrPrice.textContent = egp(p.price);
-    buildSwatches(el.wrSwatches, ALL.filter(x => x.cat === p.cat), 'wr-sw', id => setCurrent(id));
+    buildSwatches(el.wrSwatches, ALL.filter(x => x.cat === p.cat).slice(0, 8), 'wr-sw', id => setCurrent(id));
     renderSizes(el.wrSizes, p, 'wr-size');
     applySizeScale(p.id);
     [...el.hangers.children].forEach(h => h.classList.toggle('is-on', h.dataset.id === currentId));
@@ -315,16 +359,18 @@
 
   let wrOpen = false;
   function setWardrobe(open) {
+    if (wrOpen === open) return;
     wrOpen = open;
     el.cabinet.classList.toggle('is-open', open);
     el.wrToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     el.wrToggleLabel.textContent = open ? 'Close the wardrobe' : 'Open the wardrobe';
     if (reduced) return;
-    if (STATIC) { gsap.set([el.wrSizer, '.wr-info', el.wrTabs.children, el.hangers.children], { clearProps: 'all' }); return; }
+    const railKids = Array.from(el.hangers.children);
+    if (STATIC) { gsap.set([el.wrSizer, '.wr-info'].concat(Array.from(el.wrTabs.children), railKids), { clearProps: 'all' }); return; }
     if (open) {
       const tl = gsap.timeline({ delay: 0.5 });
       tl.fromTo(el.wrTabs.children, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.04, ease: 'power2.out' })
-        .fromTo(el.hangers.children, { y: 30, opacity: 0, rotate: -4 }, { y: 0, opacity: 1, rotate: 0, duration: 0.8, stagger: 0.03, ease: 'power3.out', clearProps: 'transform' }, 0.1)
+        .fromTo(railKids.length ? railKids : [], { x: -52, y: 16, opacity: 0, rotate: -4 }, { x: 0, y: 0, opacity: 1, rotate: 0, duration: 0.9, stagger: 0.055, ease: 'power3.out', clearProps: 'transform' }, 0.1)
         .fromTo(el.wrSizer, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: scaleOf(sizeOf[currentId]), duration: 0.9, ease: 'expo.out' }, 0.28)
         .fromTo('.wr-info > *', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.05, ease: 'power2.out' }, 0.36);
     } else {
@@ -337,10 +383,10 @@
 
   /* ---------------- collection ---------------- */
   const cats = ['All'].concat(CATS);
-  let activeCat = 'All';
+  let activeCat = (q.get('cat') && cats.indexOf(q.get('cat')) > -1) ? q.get('cat') : 'All';
   cats.forEach((c, i) => {
     const b = document.createElement('button');
-    b.className = 'filter' + (i === 0 ? ' is-on' : '');
+    b.className = 'filter' + (c === activeCat ? ' is-on' : '');
     b.textContent = c;
     b.addEventListener('click', () => {
       activeCat = c;
@@ -362,30 +408,30 @@
       a.innerHTML =
         '<div class="card-media">' +
           '<span class="card-code">' + c.code + '</span>' +
-          '<img src="assets/p/' + c.id + '.webp" alt="' + c.name + '" loading="lazy">' +
+          '<img class="' + (c.mode === 'photo' ? 'is-photo' : '') + '" src="' + imgSrc(c) + '" alt="' + c.name + '" loading="lazy">' +
           '<span class="card-add" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>' +
         '</div>' +
         '<div class="card-foot"><span class="card-name">' + c.name + '</span>' +
         '<span class="card-price">' + egp(c.price) + '</span></div>';
       a.addEventListener('click', e => { e.preventDefault(); openPdp(c.id); });
+      if (!reduced) {
+        a.addEventListener('pointermove', e => {
+          const r = a.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+          a.classList.add('is-tilt');
+          a.style.transform = 'rotateX(' + (-py * 6).toFixed(2) + 'deg) rotateY(' + (px * 8).toFixed(2) + 'deg) translateY(-4px)';
+        });
+        a.addEventListener('pointerleave', () => { a.classList.remove('is-tilt'); a.style.transform = ''; });
+      }
       el.grid.appendChild(a);
-    });
-  }
-
-  /* ---------------- lookbook ---------------- */
-  function paintLookbook() {
-    (window.LOOKBOOK || []).forEach(l => {
-      const d = document.createElement('div');
-      d.className = 'lb-item';
-      d.innerHTML = '<img src="assets/look/' + l.img + '.webp" alt="' + l.caption + '" loading="lazy"><p>' + l.caption + '</p>';
-      el.lbTrack.appendChild(d);
     });
   }
 
   /* ---------------- product page ---------------- */
   function paintPdp() {
     const p = byId[currentId];
-    el.pdpImg.src = 'assets/p/' + p.id + '.webp';
+    el.pdpImg.src = imgSrc(p);
+    markMode(el.pdpImg, p);
     el.pdpImg.alt = p.name;
     el.pdpCode.textContent = 'CODE ' + p.code;
     el.pdpName.textContent = p.name;
@@ -394,6 +440,7 @@
     el.pdpBlurb.textContent = p.blurb;
     buildSwatches(el.pdpSwatches, ALL.filter(x => x.cat === p.cat), 'wr-sw', id => setCurrent(id, { animateHero: false }));
     renderSizes(el.pdpSizes, p, 'wr-size');
+    applySizeScale(p.id);
   }
   function openPdp(id) {
     setCurrent(id, { animateHero: false });
@@ -441,7 +488,7 @@
       const d = document.createElement('div');
       d.className = 'cart-line';
       d.innerHTML =
-        '<img src="assets/p/' + p.id + '.webp" alt="">' +
+        '<img src="' + imgSrc(p) + '" alt="">' +
         '<div><h5>' + p.name + '</h5><p>Size ' + l.size + ' · ' + egp(p.price) + '</p>' +
           '<div class="qty"><button data-act="minus">−</button><span>' + l.qty + '</span><button data-act="plus">+</button></div></div>' +
         '<strong>' + egp(p.price * l.qty) + '</strong>';
@@ -472,11 +519,108 @@
     toastT = setTimeout(() => el.toast.classList.remove('is-on'), 2200);
   }
 
+
+  /* ---------------- loading screen ---------------- */
+  function hideLoader() {
+    if (!el.loader || el.loader.classList.contains('is-done')) return;
+    el.loader.classList.add('is-done');
+    setTimeout(function () { if (el.loader && el.loader.parentNode) el.loader.parentNode.removeChild(el.loader); }, 1500);
+  }
+  function initLoader() {
+    if (!el.loader) return;
+    if (STATIC) { if (el.loader.parentNode) el.loader.parentNode.removeChild(el.loader); return; }
+    if (document.readyState === 'complete') setTimeout(hideLoader, 700);
+    else window.addEventListener('load', function () { setTimeout(hideLoader, 520); });
+    setTimeout(hideLoader, 4200);
+  }
+
+  /* ---------------- custom cursor ---------------- */
+  function initCursor() {
+    if (!el.cursor || !el.ring) return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    document.body.classList.add('has-cursor');
+    var x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y, raf = null;
+    function loop() {
+      rx += (x - rx) * 0.18; ry += (y - ry) * 0.18;
+      el.ring.style.transform = 'translate(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px) translate(-50%,-50%)';
+      raf = (Math.abs(x - rx) > 0.3 || Math.abs(y - ry) > 0.3) ? requestAnimationFrame(loop) : null;
+    }
+    document.addEventListener('pointermove', function (e) {
+      x = e.clientX; y = e.clientY;
+      el.cursor.style.transform = 'translate(' + x + 'px,' + y + 'px) translate(-50%,-50%)';
+      if (!raf) raf = requestAnimationFrame(loop);
+    });
+    var GROW = '.hanger,.card,.stage-img,.swatch,.size,.wr-size,.wr-sw,.cta,.wr-add,.wr-tab,.filter,.nextcard,.arrow,.ed-img,.pdp-media img';
+    document.addEventListener('pointerover', function (e) {
+      var t = e.target.closest && e.target.closest(GROW);
+      document.body.classList.toggle('cur-grow', !!t);
+    });
+    document.addEventListener('mouseleave', function () { document.body.classList.remove('has-cursor'); });
+    document.addEventListener('mouseenter', function () { document.body.classList.add('has-cursor'); });
+  }
+
+  /* ---------------- parallax: hero layers + editorial images ---------------- */
+  function initParallax() {
+    if (reduced) return;
+    var hero = el.hero;
+    var eds = [].slice.call(document.querySelectorAll('[data-ed]'));
+    var sy = 0, mx = 0, my = 0, tx = 0, ty = 0, raf = null;
+    function frame() {
+      raf = null;
+      tx += (mx - tx) * 0.1; ty += (my - ty) * 0.1;
+      if (el.stagePar) el.stagePar.style.transform = 'translate3d(' + tx.toFixed(2) + 'px,' + (ty - sy * 0.05).toFixed(2) + 'px,0)';
+      if (el.title) el.title.style.transform = 'translate3d(' + (tx * -0.22).toFixed(2) + 'px,' + (sy * 0.055).toFixed(2) + 'px,0)';
+      if (el.heroBg) el.heroBg.style.transform = 'translate3d(0,' + (sy * 0.22).toFixed(2) + 'px,0) scale(1.03)';
+      var vh = innerHeight;
+      eds.forEach(function (ed) {
+        var r = ed.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        var p = (r.top + r.height / 2 - vh / 2) / vh;
+        var img = ed.querySelector('.ed-img') || ed.querySelector('.ed-pair');
+        if (img) img.style.transform = 'translate3d(0,' + (p * -46).toFixed(1) + 'px,0)';
+      });
+      if (Math.abs(mx - tx) > 0.4 || Math.abs(my - ty) > 0.4) raf = requestAnimationFrame(frame);
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+    window.addEventListener('scroll', function () { sy = Math.min(window.scrollY, innerHeight * 1.4); kick(); }, { passive: true });
+    if (hero) {
+      hero.addEventListener('pointermove', function (e) {
+        var r = hero.getBoundingClientRect();
+        mx = ((e.clientX - r.left) / r.width - 0.5) * 30;
+        my = ((e.clientY - r.top) / r.height - 0.5) * 20;
+        kick();
+      });
+      hero.addEventListener('pointerleave', function () { mx = 0; my = 0; kick(); });
+    }
+    kick();
+  }
+
+  /* ---------------- reveal on scroll + wardrobe opens itself ---------------- */
+  function initReveals() {
+    var eds = [].slice.call(document.querySelectorAll('[data-ed]'));
+    if (!('IntersectionObserver' in window)) { eds.forEach(function (e) { e.classList.add('is-in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+    }, { threshold: 0.25 });
+    eds.forEach(function (e) { io.observe(e); });
+
+    var wr = document.getElementById('wardrobe');
+    if (wr && !STATIC) {
+      var io2 = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { setWardrobe(true); io2.disconnect(); } });
+      }, { threshold: 0.42 });
+      io2.observe(wr);
+    }
+  }
+
   /* ---------------- boot ---------------- */
   buildTabs();
+  if (activeTab !== 'All') {
+    const l = itemsForTab(activeTab);
+    if (l.length && !l.some(p => p.id === currentId)) currentId = l[0].id;
+  }
   buildHangers(false);
   paintGrid();
-  paintLookbook();
   buildSwatches(el.swatches, HERO, 'swatch', id => setCurrent(id));
   setCurrent(currentId, { animateHero: false });
   loadHeroImage(currentId);
@@ -489,6 +633,7 @@
   const view = q.get('view');
   if (view) document.body.classList.add('view-' + view);
   if (q.get('wr') === 'open') setWardrobe(true);
+  if (q.get('pdp')) openPdp(currentId);
   if (q.get('cart') === 'open' && cart.length) openCart();
   if (q.get('hover')) {
     const h = el.hangers.querySelector('.hanger[data-id="' + q.get('hover') + '"]');
@@ -496,6 +641,10 @@
   }
 
   intro();
+  initLoader();
+  initCursor();
+  initParallax();
+  initReveals();
 
   if (q.has('dbg')) {
     setTimeout(function () {
