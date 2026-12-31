@@ -112,7 +112,7 @@
     var colour = (p.theme && p.theme.swatch) || '#8a8a8a';
     var img = b.closest('#pdpSwatches') ? $('#pdpImg')
       : b.closest('#wrSwatches') ? $('#wrImg') : $('#stageImg');
-    setTimeout(function () { applyTint(img, colour); }, 60);
+    clearTint(img); /* real photos only, no recolour */
   }, true);
 
   /* ============ 1. rail: flat hover, piece steps forward ============ */
@@ -197,7 +197,7 @@
     var colour = (p.theme && p.theme.swatch) || '#8a8a8a';
     var img = b.closest('#pdpSwatches') ? $('#pdpImg')
       : b.closest('#wrSwatches') ? $('#wrImg') : $('#stageImg');
-    setTimeout(function () { applyTint(img, colour); }, 60);
+    clearTint(img); /* real photos only, no recolour */
   }, true);
 
   /* ============ 1. rail: flat hover, piece steps forward ============ */
@@ -298,6 +298,7 @@
   var panels = $$('#curtain i');
   var wiping = false;
   function wipe() {
+    return; /* curtain disabled */
     if (!G || reduced || wiping || document.body.classList.contains('no-anim')) return;
     wiping = true;
     G.timeline({ onComplete: function () { wiping = false; } })
