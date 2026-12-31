@@ -7,9 +7,6 @@ hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect
 /* 5 category name behind the piece */
 function label(){var src=img.getAttribute('src')||'',p=(window.PRODUCTS||[]).find(function(x){return src.indexOf(x.id+'.')>-1});if(p&&bg){bg.textContent=p.cat.toUpperCase();G.fromTo(bg,{x:120,opacity:0},{x:0,opacity:1,duration:1,ease:'expo.out'})}}
 new MutationObserver(label).observe(img,{attributes:true,attributeFilter:['src']});label();
-/* 360 spin */
-var b=document.createElement('button');b.type='button';b.className='spin-btn';b.textContent='360°';stage.appendChild(b);
-b.onclick=function(){G.fromTo('#stageSizer',{rotationY:0},{rotationY:360,transformPerspective:900,duration:1.6,ease:'power2.inOut'})};
 /* 2 wardrobe opening */
 var open=cab.classList.contains('is-open');
 new MutationObserver(function(){var now=cab.classList.contains('is-open');if(now&&!open){cab.classList.add('burst');setTimeout(function(){cab.classList.remove('burst')},1500);swing(14)}open=now}).observe(cab,{attributes:true,attributeFilter:['class']});

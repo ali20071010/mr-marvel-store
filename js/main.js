@@ -182,6 +182,7 @@
 
   /* ---------------- selection ---------------- */
   let busy = false;
+  let heroTurn = 0;
   async function setCurrent(id, opts) {
     opts = opts || {};
     if (!byId[id]) return;
@@ -199,23 +200,27 @@
     if (opts.fromHero || (prevId === id && already)) return;
     if (opts.animateHero === false) { await loadHeroImage(id); return; }
 
-    if (busy) { loadHeroImage(id); return; }
-    busy = true;
     const dir = opts.dir || 1;
     await flyHero(id, dir);
-    busy = false;
   }
 
   /* the old piece leaves through the top, the new one flies out of the corner card */
   async function flyHero(id, dir) {
     if (reduced) { await loadHeroImage(id); return; }
+    const turn = ++heroTurn;
+    document.querySelectorAll('.hero-ghost').forEach(g => g.remove());
+    gsap.killTweensOf([el.img, el.shadow]);
+    gsap.set(el.img, { clearProps: 'transform' });
+    gsap.set(el.img, { opacity: 1 });
     const r = el.img.getBoundingClientRect();
     const ghost = el.img.cloneNode();
     ghost.removeAttribute('id');
+    ghost.classList.add('hero-ghost');
     ghost.style.cssText += ';position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;margin:0;max-width:none;max-height:none;object-fit:contain;transform:none;z-index:40;pointer-events:none';
     document.body.appendChild(ghost);
     gsap.set(el.img, { opacity: 0 });
     await loadHeroImage(id);
+    if (turn !== heroTurn) return;
     const k = scaleOf(sizeOf[id]) || 1;
     gsap.set(el.img, { x: 0, y: 0, scale: 1, rotate: 0 });
     const to = el.img.getBoundingClientRect();
@@ -225,10 +230,10 @@
     const dy = corner ? (c.top + c.height / 2 - to.top - to.height / 2) / k : 180;
     const from = dir > 0 ? { x: dx, y: dy, scale: 0.2, rotate: 14 } : { x: 0, y: -window.innerHeight, scale: 1.1, rotate: -8 };
     const out = dir > 0 ? { y: -window.innerHeight, rotate: -8, scale: 1.1 } : { x: dx * k, y: dy * k, scale: 0.2, rotate: 14, opacity: 0 };
-    gsap.to(ghost, Object.assign({ duration: 0.85, ease: 'power3.inOut', onComplete: () => ghost.remove() }, out));
+    gsap.to(ghost, Object.assign({ duration: 0.5, ease: 'power2.in', onComplete: () => ghost.remove() }, out));
     gsap.fromTo('.copy > *, .buy .price', { opacity: 0.15, y: 14 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.05, delay: 0.3 });
     gsap.fromTo(el.shadow, { opacity: 0, scaleX: 0.4 }, { opacity: 1, scaleX: 1, duration: 0.7, delay: 0.45 });
-    await new Promise(res => gsap.fromTo(el.img, Object.assign({ opacity: 1 }, from), { x: 0, y: 0, scale: 1, rotate: 0, duration: 1, ease: 'expo.inOut', onComplete: res }));
+    await new Promise(res => gsap.fromTo(el.img, Object.assign({ opacity: 1 }, from), { x: 0, y: 0, scale: 1, rotate: 0, duration: 0.6, ease: 'power3.out', onComplete: res }));
   }
 
   function stepHero(d) {
