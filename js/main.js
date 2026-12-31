@@ -72,6 +72,10 @@
   /* ---------------- hero ---------------- */
   el.idxTotal.textContent = String(HERO.length).padStart(2, '0');
 
+  function byColour(list) {
+    return list.slice().sort((a, b) => lum(b.theme.bg) - lum(a.theme.bg));
+  }
+
   function heroIndex() {
     const i = HERO.findIndex(p => p.id === currentId);
     return i < 0 ? 0 : i;
@@ -198,12 +202,33 @@
     if (busy) { loadHeroImage(id); return; }
     busy = true;
     const dir = opts.dir || 1;
-    await new Promise(r => gsap.to(el.img, { y: dir * -24, opacity: 0, rotate: dir * 2.2, scale: 0.97, duration: 0.32, ease: 'power2.in', onComplete: r }));
-    gsap.to(el.shadow, { opacity: 0, duration: 0.25 });
+    await flyHero(id, dir);
+    busy = false;
+  }
+
+  /* the old piece leaves through the top, the new one flies out of the corner card */
+  async function flyHero(id, dir) {
+    if (reduced) { await loadHeroImage(id); return; }
+    const r = el.img.getBoundingClientRect();
+    const ghost = el.img.cloneNode();
+    ghost.removeAttribute('id');
+    ghost.style.cssText += ';position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;margin:0;max-width:none;max-height:none;object-fit:contain;transform:none;z-index:40;pointer-events:none';
+    document.body.appendChild(ghost);
+    gsap.set(el.img, { opacity: 0 });
     await loadHeroImage(id);
-    gsap.set(el.img, { y: dir * 30, opacity: 0, rotate: dir * -2, scale: 1.015 });
-    gsap.to(el.img, { y: 0, opacity: 1, rotate: 0, scale: 1, duration: 0.8, ease: 'power3.out', onComplete: () => { busy = false; } });
-    gsap.to(el.shadow, { opacity: 1, scaleX: 1, duration: 0.6, delay: 0.15, ease: 'power2.out' });
+    const k = scaleOf(sizeOf[id]) || 1;
+    gsap.set(el.img, { x: 0, y: 0, scale: 1, rotate: 0 });
+    const to = el.img.getBoundingClientRect();
+    const c = el.nextThumb.getBoundingClientRect();
+    const corner = c.width > 0;
+    const dx = corner ? (c.left + c.width / 2 - to.left - to.width / 2) / k : 220;
+    const dy = corner ? (c.top + c.height / 2 - to.top - to.height / 2) / k : 180;
+    const from = dir > 0 ? { x: dx, y: dy, scale: 0.2, rotate: 14 } : { x: 0, y: -window.innerHeight, scale: 1.1, rotate: -8 };
+    const out = dir > 0 ? { y: -window.innerHeight, rotate: -8, scale: 1.1 } : { x: dx * k, y: dy * k, scale: 0.2, rotate: 14, opacity: 0 };
+    gsap.to(ghost, Object.assign({ duration: 0.85, ease: 'power3.inOut', onComplete: () => ghost.remove() }, out));
+    gsap.fromTo('.copy > *, .buy .price', { opacity: 0.15, y: 14 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.05, delay: 0.3 });
+    gsap.fromTo(el.shadow, { opacity: 0, scaleX: 0.4 }, { opacity: 1, scaleX: 1, duration: 0.7, delay: 0.45 });
+    await new Promise(res => gsap.fromTo(el.img, Object.assign({ opacity: 1 }, from), { x: 0, y: 0, scale: 1, rotate: 0, duration: 1, ease: 'expo.inOut', onComplete: res }));
   }
 
   function stepHero(d) {
@@ -230,7 +255,7 @@
   function buildTabs() {
     el.wrTabs.innerHTML = '';
     TAB_ORDER.forEach(t => {
-      const list = itemsForTab(t);
+      const list = byColour(itemsForTab(t));
       if (t !== 'All' && !list.length) return;
       const b = document.createElement('button');
       b.className = 'wr-tab' + (t === activeTab ? ' is-on' : '');
@@ -332,7 +357,7 @@
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    const list = itemsForTab(t);
+    const list = byColour(itemsForTab(t));
     if (list.length && !list.some(p => p.id === currentId)) setCurrent(list[0].id, { animateHero: false });
     buildHangers(true);
     paintWard();
