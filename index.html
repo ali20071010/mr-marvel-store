@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MR MARVEL — Wear Confidence. Define Your Style.</title>
+<meta name="description" content="MR MARVEL — heavyweight tees, hoodies and sweatshirts, cut in Aga, Egypt.">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/intertight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="frame" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="#hero" aria-label="MR MARVEL home">
+    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 1.6l2.3 7.2 7.2 2.3-7.2 2.3L12 21.6l-2.3-8.2L2.5 11.1l7.2-2.3z" fill="none" stroke="currentColor" stroke-width="1.1"/>
+      <circle cx="12" cy="11.1" r="1.6" fill="currentColor"/>
+    </svg>
+    <span class="brand-type">MR MARVEL</span>
+  </a>
+
+  <nav class="menu" aria-label="Sections">
+    <a href="#hero">Home</a>
+    <a href="#collection" class="is-active">T-Shirts</a>
+    <a href="#wardrobe">Wardrobe</a>
+    <a href="#collection">Hoodies</a>
+    <a href="#lookbook">Lookbook</a>
+  </nav>
+
+  <div class="tools">
+    <button class="icon-btn" aria-label="Search">
+      <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.4"/><path d="M15.4 15.4L21 21"/></svg>
+    </button>
+    <button class="icon-btn" aria-label="Account">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="3.7"/><path d="M4.6 20.4c1.3-3.6 4-5.4 7.4-5.4s6.1 1.8 7.4 5.4"/></svg>
+    </button>
+    <button class="icon-btn bag" id="bagBtn" aria-label="Bag">
+      <svg viewBox="0 0 24 24"><path d="M5.2 7.6h13.6l-1.1 12.2H6.3z"/><path d="M8.9 7.6V6a3.1 3.1 0 016.2 0v1.6"/></svg>
+      <span class="bag-count" id="bagCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main class="hero" id="hero">
+  <section class="copy">
+    <p class="eyebrow"><span class="dot"></span>Aga · Egypt — Winter 26</p>
+    <h1 class="title">
+      <span class="line"><span>Wear Confidence.</span></span>
+      <span class="line"><span><em>Define</em> Your Style.</span></span>
+    </h1>
+    <p class="lede">Heavyweight cotton, dropped shoulders, a cut that moves with you. Built in Aga, worn everywhere.</p>
+    <a class="cta" href="#collection">
+      <span>Get the look</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg>
+    </a>
+
+    <ul class="socials" aria-label="Social">
+      <li><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r="1.1" fill="currentColor" stroke="none"/></svg></a></li>
+      <li><a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14.2 3.4v10.9a3.6 3.6 0 11-3.1-3.6"/><path d="M14.2 3.4c.5 2.4 2 3.7 4.4 3.9"/></svg></a></li>
+      <li><a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14.6 21v-7.4h2.6l.4-3h-3V8.7c0-.9.3-1.5 1.6-1.5h1.5V4.5c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H8.6v3h2.7V21"/></svg></a></li>
+      <li><a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4.2 19.8l1.2-3.4a7.6 7.6 0 111.8 1.7z"/><path d="M9 9.4c.3 2.2 2.2 4 4.4 4.4l1.1-1.3 1.6.8c-.3 1.1-1.2 1.7-2.3 1.6-2.8-.3-5.1-2.6-5.4-5.4-.1-1.1.5-2 1.6-2.3l.8 1.6z" fill="currentColor" stroke="none"/></svg></a></li>
+    </ul>
+  </section>
+
+  <section class="stage" id="stage" aria-label="Product viewer">
+    <div class="stage-glow" id="stageGlow" aria-hidden="true"></div>
+    <div class="stage-shadow" id="stageShadow" aria-hidden="true"></div>
+    <div class="stage-float" id="stageFloat">
+      <img class="stage-img" id="stageImg" alt="" draggable="false">
+    </div>
+    <div class="counter"><span id="idxNow">01</span><span class="sep">/</span><span id="idxTotal">06</span></div>
+
+    <button class="arrow prev" id="prev" aria-label="Previous product">
+      <svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>
+    </button>
+    <button class="arrow next" id="next" aria-label="Next product">
+      <svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>
+    </button>
+  </section>
+
+  <aside class="buy">
+    <div class="swatch-wrap">
+      <p class="label">Colour</p>
+      <div class="swatches" id="swatches" role="radiogroup" aria-label="Colourway"></div>
+    </div>
+    <div class="prod">
+      <p class="pname" id="pname">Emerald Heavy Tee</p>
+      <p class="pcode" id="pcode">CODE C1025</p>
+    </div>
+    <div class="price">
+      <s id="priceOld">EGP 1,250</s>
+      <strong id="priceNow">EGP 890</strong>
+    </div>
+    <div class="sizes" id="sizes" role="group" aria-label="Choose your size">
+      <p class="label">Choose your size</p>
+      <div class="chips" id="sizeChips"></div>
+    </div>
+    <p class="ship"><span class="dot"></span><span>Ships in 24h from Aga</span></p>
+  </aside>
+
+  <p class="tagline">Dress Better.<br>Feel Better.</p>
+
+  <a class="nextcard" id="nextCard" href="#" aria-label="Next product">
+    <img id="nextThumb" alt="" />
+    <span>Next</span>
+  </a>
+</main>
+
+<section class="wardrobe" id="wardrobe">
+  <div class="wr-head">
+    <div>
+      <p class="eyebrow"><span class="dot"></span>The Wardrobe</p>
+      <h2>Open the doors.</h2>
+    </div>
+    <button class="wr-toggle" id="wrToggle" aria-expanded="false">
+      <span id="wrToggleLabel">Open the wardrobe</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>
+    </button>
+  </div>
+
+  <div class="wr-cabinet" id="wrCabinet">
+    <div class="wr-interior">
+      <div class="wr-rail">
+        <span class="rail-bar" aria-hidden="true"></span>
+        <div class="hangers" id="hangers"></div>
+      </div>
+
+      <div class="wr-display">
+        <div class="wr-piece"><img id="wrImg" alt=""></div>
+        <div class="wr-info">
+          <p class="pcode" id="wrCode">CODE</p>
+          <h3 id="wrName">—</h3>
+          <p class="wr-price"><s id="wrWas"></s><strong id="wrPrice"></strong></p>
+          <p class="wr-label">Colour</p>
+          <div class="wr-swatches" id="wrSwatches"></div>
+          <p class="wr-label">Size</p>
+          <div class="wr-sizes" id="wrSizes"></div>
+          <button class="wr-add" id="wrAdd">Add to bag</button>
+        </div>
+      </div>
+      <p class="wr-hint">Tap a hanger to see the piece</p>
+    </div>
+
+    <div class="wr-door left" id="wrDoorL" aria-hidden="true"><span class="wr-handle"></span></div>
+    <div class="wr-door right" id="wrDoorR" aria-hidden="true"><span class="wr-handle"></span></div>
+  </div>
+</section>
+
+<section class="collection" id="collection">
+  <div class="coll-head">
+    <div>
+      <p class="eyebrow"><span class="dot"></span>The Collection</p>
+      <h2>Built to be worn out.</h2>
+    </div>
+    <div class="filters" id="filters"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="lookbook" id="lookbook">
+  <div class="coll-head">
+    <div>
+      <p class="eyebrow"><span class="dot"></span>Lookbook</p>
+      <h2>Shot in the shop, Aga.</h2>
+    </div>
+    <p class="lb-note">Winter 26 — no retouching, no studio</p>
+  </div>
+  <div class="lb-track" id="lbTrack"></div>
+</section>
+
+<footer class="foot">
+  <div class="foot-top">
+    <div class="foot-brand">
+      <span class="brand-type">MR MARVEL</span>
+      <p>Men's clothing, Aga — Egypt.<br>Built for the way you move.</p>
+    </div>
+    <div class="foot-cols">
+      <div><h4>Shop</h4><a href="#collection">T-Shirts</a><a href="#collection">Hoodies</a><a href="#collection">Sweatshirts</a><a href="#collection">Bottoms</a></div>
+      <div><h4>Help</h4><a href="#">Shipping</a><a href="#">Returns</a><a href="#">Size guide</a><a href="#">Contact</a></div>
+      <div><h4>Follow</h4><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Facebook</a><a href="#">WhatsApp</a></div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 MR MARVEL — design study</span>
+    <span>Demo store · no payment is taken</span>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="cart" id="cart" aria-hidden="true">
+  <header class="cart-head">
+    <h3>Your bag <span id="cartCount">0</span></h3>
+    <button class="cart-close" id="cartClose" aria-label="Close bag">×</button>
+  </header>
+  <div class="cart-items" id="cartItems"></div>
+  <footer class="cart-foot">
+    <div class="cart-row"><span>Subtotal</span><strong id="cartTotal">EGP 0</strong></div>
+    <p class="cart-note">Shipping calculated at checkout. Demo store — nothing is charged.</p>
+    <button class="cta wide" id="checkout">Checkout</button>
+  </footer>
+</aside>
+
+<section class="pdp" id="pdp" aria-hidden="true">
+  <button class="pdp-close" id="pdpClose" aria-label="Close">×</button>
+  <div class="pdp-grid">
+    <div class="pdp-media"><img id="pdpImg" alt=""></div>
+    <div class="pdp-info">
+      <p class="pcode" id="pdpCode"></p>
+      <h2 id="pdpName"></h2>
+      <p class="pdp-price"><s id="pdpWas"></s><strong id="pdpPrice"></strong></p>
+      <p class="pdp-blurb" id="pdpBlurb"></p>
+      <p class="wr-label">Colour</p>
+      <div class="wr-swatches" id="pdpSwatches"></div>
+      <p class="wr-label">Size</p>
+      <div class="wr-sizes" id="pdpSizes"></div>
+      <button class="cta" id="pdpAdd"><span>Add to bag</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></button>
+      <ul class="pdp-details">
+        <li><span>Fabric</span><span>100% heavyweight cotton, 240gsm</span></li>
+        <li><span>Fit</span><span>Boxy, dropped shoulder</span></li>
+        <li><span>Care</span><span>Cold wash, inside out</span></li>
+        <li><span>Delivery</span><span>24h inside Aga · 3–5 days Egypt</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>window.addEventListener("error",function(e){document.title="ERR: "+e.message+" @"+(e.filename||"")+":"+e.lineno;});</script>
+<script src="vendor/gsap.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
