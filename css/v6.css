@@ -21,3 +21,7 @@ html{scroll-behavior:auto}
 }
 .stage .arrow{z-index:30!important}
 .stage-par,.stage-par *{pointer-events:none!important}
+.hanger{padding-top:22px}
+.hanger::before{left:var(--hx,50%)!important;width:72%!important;z-index:0}
+.hanger .h-float{position:relative;z-index:1}
+.hanger img,.hanger.is-on img,.hanger:hover img,.hanger.is-hover img{transform:none!important;object-position:top center}
